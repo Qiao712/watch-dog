@@ -193,7 +193,8 @@ function renderEvents(events) {
     title.appendChild(el("span", "event-client", event.hostname));
     title.appendChild(el("span", "event-label", meta.label));
     body.appendChild(title);
-    if (event.message) {
+    // 事件类型已经说明了结果时，不再重复显示同一条消息
+    if (event.message && event.message !== meta.label) {
       body.appendChild(el("p", "event-msg", event.message));
     }
     item.appendChild(body);
