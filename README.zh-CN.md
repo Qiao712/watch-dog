@@ -155,7 +155,8 @@ python3 watchdog.py --config config.json --once   # 自检：只发一次
 python3 watchdog.py --config config.json          # 持续发送
 ```
 
-客户端会同时输出到 stdout 和 `client/logs/client.log`（滚动日志，3 × 2 MB）。
+客户端会同时输出到 stdout 和 `client/logs/client.log`（滚动日志，单文件 2 MB，
+最多 4 个文件）。
 
 ### 3. 安装为系统服务（推荐）
 
@@ -207,7 +208,7 @@ journalctl --user -u watch-dog-client -f
 | `WD_ALERT_RETRY_SECONDS` | `60` | 发送失败后的重试间隔（秒） |
 | `WD_TOKEN` | 空 | 设置后，心跳必须携带 `X-Watchdog-Token` |
 | `WD_TIMEZONE` | `Asia/Shanghai` | 页面与邮件时间所用时区 |
-| `WD_SITE_NAME` | `WatchDog` | 发件人显示名与页面标题 |
+| `WD_SITE_NAME` | `WatchDog` | 告警邮件中的发件人显示名 |
 | `WD_PUBLIC_URL` | 空 | 邮件中附带的面板地址 |
 
 ### 客户端配置（`client/config.json`）
@@ -371,7 +372,7 @@ cd /home/qiaohr/watch-dog
 - 客户端不会调用 `nvidia-smi` 或 NVML；
 - 心跳协议保留了可选的 `gpu` 对象，后续扩展不会破坏现有服务端；
 - 驱动修复后，可增加带硬超时的 GPU 采集（利用率、显存、温度），最多每 60 秒随心跳
-  上报一次，并写入 `clients.gpu_json`。
+  上报一次，并为客户端表增加一列（例如 `gpu_json`）持久化。
 
 ## 安全说明
 

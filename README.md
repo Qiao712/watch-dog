@@ -161,7 +161,8 @@ python3 watchdog.py --config config.json --once   # test one heartbeat
 python3 watchdog.py --config config.json          # run continuously
 ```
 
-The client logs to stdout and to `client/logs/client.log` (rotating, 3 × 2 MB).
+The client logs to stdout and to `client/logs/client.log` (rotating, 2 MB per
+file, 4 files total).
 
 ### 3. Install as services (recommended)
 
@@ -213,7 +214,7 @@ placed in `server/.env`, the project-root `.env`, or the systemd `EnvironmentFil
 | `WD_ALERT_RETRY_SECONDS` | `60` | Retry delay after a failed send |
 | `WD_TOKEN` | empty | If set, heartbeats must carry `X-Watchdog-Token` |
 | `WD_TIMEZONE` | `Asia/Shanghai` | Time zone for UI and email timestamps |
-| `WD_SITE_NAME` | `WatchDog` | Sender display name and dashboard title |
+| `WD_SITE_NAME` | `WatchDog` | Sender display name in alert emails |
 | `WD_PUBLIC_URL` | empty | Dashboard URL included in emails |
 
 ### Client configuration (`client/config.json`)
@@ -385,7 +386,7 @@ collection has been intentionally left out:
   be extended without breaking the server;
 - once the driver is repaired, add a collector that samples GPU utilization,
   memory and temperature with a hard subprocess timeout, send it at most once per
-  60 seconds, and persist it in `clients.gpu_json`.
+  60 seconds, and add a column (for example `gpu_json`) to persist it.
 
 ## Security notes
 
