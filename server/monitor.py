@@ -137,6 +137,12 @@ class Monitor:
             await self._send_alert(client, now)
 
     async def _send_alert(self, client: dict, now: float) -> None:
+        # 发送前再次确认客户端仍处于离线状态，避免与刚到达的心跳竞争
+        latest = self.store.get_client(client["client_id"])
+        if latest is None or latest["online"]:
+            return
+        client = latest
+
         if not self.notifier.enabled:
             self.store.mark_alert_disabled(client["client_id"], now)
             logger.warning(

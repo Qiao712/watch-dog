@@ -298,6 +298,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         config["client_id"] = re.sub(
             r"[^A-Za-z0-9._:-]", "-", args.client_id
         ).strip("-")[:128]
+        if not config["client_id"]:
+            config["client_id"] = "watchdog-client"
     if args.token is not None:
         config["token"] = args.token
     if args.interval is not None:
