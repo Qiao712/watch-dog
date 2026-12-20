@@ -1,0 +1,8 @@
+{
+  "server_url": "http://47.93.124.173:8000",
+  "client_id": "iic-bc-3090-05",
+  "token": "CHANGE_ME_TO_THE_SERVER_TOKEN",
+  "heartbeat_interval": 10,
+  "request_timeout": 5,
+  "log_file": "logs/client.log"
+}

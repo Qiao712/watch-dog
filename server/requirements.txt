@@ -1,0 +1,4 @@
+# WatchDog 服务端依赖 / Server dependencies
+# 远程服务器自带的 Python 3.10 环境已预装 FastAPI 与 Uvicorn。
+fastapi>=0.100
+uvicorn>=0.23

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# 密钥与运行时数据（Secrets & runtime data）
+.env
+server/.env
+client/config.json
+client/logs/
+logs/
+data/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# 日志与临时文件
+*.log
+*.tmp
+*.swp
+
+# 编辑器 / 操作系统
+.DS_Store
+.idea/
+.vscode/

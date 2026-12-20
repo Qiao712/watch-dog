@@ -1,0 +1,17 @@
+[Unit]
+Description=WatchDog 客户端心跳 / heartbeat client
+Documentation=https://github.com/Qiao712/watch-dog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/watch-dog/client
+ExecStart=/usr/bin/python3 %h/watch-dog/client/watchdog.py --config %h/watch-dog/client/config.json
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=default.target
